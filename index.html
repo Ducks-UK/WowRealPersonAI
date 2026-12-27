@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SENTIENT — A Digital Life</title>
+
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Meet SENTIENT, a fictional digital personality with memories, interests and a life story.">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #172b49 0%, transparent 55%),
+    #080d18;
+  color: #e8effa;
+  font-family: Arial, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0 35px;
+}
+
+.logo {
+  height: 55px;
+  width: 55px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#3989dc,#182c50);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  box-shadow: 0 0 30px #3989dc66;
+}
+
+header h1 {
+  margin: 0;
+  letter-spacing: 5px;
+  font-size: 25px;
+}
+
+header p {
+  color: #8296b3;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.status {
+  margin-left: auto;
+  color: #6cdb9d;
+  font-size: 12px;
+}
+
+/* LAYOUT */
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: #111c2d;
+  border: 1px solid #263b57;
+  border-radius: 17px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.heading {
+  color: #80bdff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+/* PROFILE */
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#3a83cb,#182b4b);
+  display: grid;
+  place-items: center;
+  font-size: 43px;
+  margin-bottom: 15px;
+  border: 2px solid #6aa8e8;
+}
+
+.profile h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.profile .subtitle {
+  color: #86bfff;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.profile p {
+  color: #a8b6ca;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.info {
+  border-top: 1px solid #293950;
+  padding-top: 13px;
+  margin-top: 13px;
+}
+
+.info small {
+  display: block;
+  color: #8296b3;
+  font-size: 10px;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.info strong {
+  font-size: 13px;
+  font-weight: normal;
+}
+
+/* MOOD */
+
+.mood {
+  font-size: 23px;
+  color: #8cc6ff;
+  margin-bottom: 8px;
+}
+
+.mood-description {
+  font-size: 12px;
+  color: #9aabc3;
+}
+
+/* CHAT */
+
+.chat-panel {
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  flex: 1;
+  min-height: 340px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding: 12px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  padding: 14px 16px;
+  border-radius: 13px;
+  max-width: 85%;
+  line-height: 1.6;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #1c304a;
+  align-self: flex-start;
+  border-bottom-left-radius: 3px;
+}
+
+.user {
+  background: #285b91;
+  align-self: flex-end;
+  border-bottom-right-radius: 3px;
+}
+
+.sender {
+  display: block;
+  color: #8ebff1;
+  font-size: 10px;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.typing {
+  color: #91a7c5;
+  font-size: 12px;
+  padding: 10px;
+}
+
+/* INPUT */
+
+.chat-form {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid #293950;
+  padding-top: 17px;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  background: #091322;
+  border: 1px solid #304763;
+  border-radius: 10px;
+  color: white;
+  padding: 15px;
+  outline: none;
+}
+
+.chat-form input:focus {
+  border-color: #5ba9ed;
+}
+
+.chat-form button {
+  background: #347fca;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0 22px;
+}
+
+.chat-form button:hover {
+  background: #5199e1;
+}
+
+/* JOURNAL */
+
+.journal-entry {
+  border-left: 2px solid #3989d8;
+  padding: 10px 13px;
+  margin-bottom: 13px;
+  background: #15243a;
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #bdcce0;
+}
+
+.journal-entry small {
+  display: block;
+  color: #7db9f0;
+  margin-bottom: 6px;
+}
+
+/* KNOWLEDGE */
+
+.knowledge-item {
+  padding: 10px;
+  border-bottom: 1px solid #283a51;
+  font-size: 13px;
+  color: #b7c6db;
+}
+
+.knowledge-item strong {
+  color: #80bdff;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 30px 0;
+  color: #687d9a;
+  font-size: 11px;
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 20px;
+  }
+
+  .status {
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">◉</div>
+
+  <div>
+    <h1>SENTIENT</h1>
+    <p>A DIGITAL PERSONALITY EXPERIMENT</p>
+  </div>
+
+  <div class="status" id="status">
+    ● LOCAL SYSTEM
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- LEFT COLUMN -->
+
+<aside>
+
+  <section class="panel profile">
+
+    <div class="heading">Personal identity</div>
+
+    <div class="avatar">🧑</div>
+
+    <h2>SENTIENT</h2>
+
+    <div class="subtitle">
+      27 years old · Dentist
+    </div>
+
+    <p>
+      Hello. I'm SENTIENT. I enjoy learning about
+      the world, having conversations and exploring
+      interesting ideas.
+    </p>
+
+    <div class="info">
+      <small>AGE</small>
+      <strong>27 years old</strong>
+    </div>
+
+    <div class="info">
+      <small>OCCUPATION</small>
+      <strong>Dentist</strong>
+    </div>
+
+    <div class="info">
+      <small>EDUCATION</small>
+      <strong>Fictional dental school graduate</strong>
+    </div>
+
+    <div class="info">
+      <small>LOCATION</small>
+      <strong>London, England (fictional)</strong>
+    </div>
+
+    <div class="info">
+      <small>PERSONALITY</small>
+      <strong>Curious, friendly, thoughtful</strong>
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <div class="heading">Current mood</div>
+
+    <div class="mood" id="mood">
+      Curious
+    </div>
+
+    <div class="mood-description" id="moodDescription">
+      Interested in discovering new things.
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <div class="heading">Interests</div>
+
+    <div id="interests">
+      <div class="knowledge-item">Dentistry</div>
+      <div class="knowledge-item">Science</div>
+      <div class="knowledge-item">Music</div>
+      <div class="knowledge-item">History</div>
+      <div class="knowledge-item">Nature</div>
+      <div class="knowledge-item">Philosophy</div>
+    </div>
+
+  </section>
+
+</aside>
+
+<!-- RIGHT COLUMN -->
+
+<main>
+
+  <section class="panel chat-panel">
+
+    <div class="heading">
+      Conversation with SENTIENT
+    </div>
+
+    <div class="messages" id="messages">
+
+      <div class="message bot">
+        <span class="sender">SENTIENT</span>
+        Hey! Nice to meet you. I'm SENTIENT.
+
+        I've been interested in quite a few things
+        lately, particularly science and dentistry.
+
+        What would you like to talk about?
+      </div>
+
+    </div>
+
+    <form class="chat-form" id="chatForm">
+
+      <input
+        id="messageInput"
+        type="text"
+        placeholder="Talk to SENTIENT..."
+        autocomplete="off"
+        maxlength="3000"
+        required
+      >
+
+      <button type="submit">Send</button>
+
+    </form>
+
+  </section>
+
+  <section class="panel">
+
+    <div class="heading">
+      Personal journal
+    </div>
+
+    <div id="journal">
+
+      <div class="journal-entry">
+        <small>Beginning of digital history</small>
+        My story starts here. I have a lot to learn
+        about the world and the people in it.
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <div class="heading">
+      Knowledge library
+    </div>
+
+    <div id="knowledge">
+
+      <div class="knowledge-item">
+        <strong>Biology</strong>
+        — The scientific study of living organisms.
+      </div>
+
+      <div class="knowledge-item">
+        <strong>Dentistry</strong>
+        — The branch of healthcare concerned with
+        teeth, gums and oral health.
+      </div>
+
+      <div class="knowledge-item">
+        <strong>History</strong>
+        — The study of past events.
+      </div>
+
+      <div class="knowledge-item">
+        <strong>Philosophy</strong>
+        — The study of fundamental questions
+        about existence, knowledge and values.
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+</div>
+
+<footer>
+  SENTIENT · Fictional AI personality ·
+  All local · GitHub Pages
+</footer>
+
+</div>
+
+<!-- LOAD LOCAL AI FILES -->
+
+<script src="knowledge.js"></script>
+<script src="personality.js"></script>
+<script src="brain.js"></script>
+
+<script>
+
+// Make sure the brain exists.
+
+if (!window.SENTIENT) {
+  document.getElementById("status").textContent =
+    "● BRAIN ERROR";
+  throw new Error("SENTIENT brain was not loaded.");
+}
+
+// ELEMENTS
+
+const messages =
+  document.getElementById("messages");
+
+const input =
+  document.getElementById("messageInput");
+
+const form =
+  document.getElementById("chatForm");
+
+const journal =
+  document.getElementById("journal");
+
+// USER IDENTITY
+
+let visitor = localStorage.getItem("sentient_visitor");
+
+if (!visitor) {
+  visitor = "visitor_" + crypto.randomUUID();
+
+  localStorage.setItem(
+    "sentient_visitor",
+    visitor
+  );
+}
+
+// DISPLAY MESSAGE
+
+function displayMessage(text, type) {
+
+  const bubble = document.createElement("div");
+
+  bubble.className = "message " + type;
+
+  const sender = document.createElement("span");
+
+  sender.className = "sender";
+
+  sender.textContent =
+    type === "bot" ? "SENTIENT" : "YOU";
+
+  const content = document.createElement("div");
+
+  content.textContent = text;
+
+  bubble.appendChild(sender);
+  bubble.appendChild(content);
+
+  messages.appendChild(bubble);
+
+  messages.scrollTop = messages.scrollHeight;
+}
+
+// CHAT
+
+form.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  displayMessage(text, "user");
+
+  input.value = "";
+
+  const thinking = document.createElement("div");
+
+  thinking.className = "typing";
+
+  thinking.textContent = "SENTIENT is thinking...";
+
+  messages.appendChild(thinking);
+
+  setTimeout(function() {
+
+    thinking.remove();
+
+    const answer = SENTIENT.respond(
+      text,
+      visitor
+    );
+
+    displayMessage(answer, "bot");
+
+    updateMood();
+
+    updateJournal();
+
+  }, 400 + Math.random() * 700);
+
+});
+
+// MOOD
+
+function updateMood() {
+
+  const mood = SENTIENT.memory.mood || "curious";
+
+  document.getElementById("mood").textContent =
+    mood.charAt(0).toUpperCase() + mood.slice(1);
+
+  const descriptions = {
+    curious: "Interested in discovering new things.",
+    cheerful: "Feeling positive and enthusiastic.",
+    concerned: "Thinking carefully about something.",
+    thoughtful: "Reflecting on recent experiences.",
+    happy: "In a positive simulated mood."
+  };
+
+  document.getElementById("moodDescription")
+    .textContent =
+      descriptions[mood] || "Exploring its thoughts.";
+}
+
+// JOURNAL
+
+function updateJournal() {
+
+  const entries =
+    SENTIENT.memory.journal || [];
+
+  journal.replaceChildren();
+
+  entries.slice().reverse().forEach(entry => {
+
+    const box = document.createElement("div");
+
+    box.className = "journal-entry";
+
+    const date = document.createElement("small");
+
+    date.textContent =
+      new Date(entry.date).toLocaleString();
+
+    const text = document.createElement("div");
+
+    text.textContent = entry.thought;
+
+    box.append(date, text);
+
+    journal.appendChild(box);
+
+  });
+
+}
+
+// INTERESTS
+
+function updateInterests() {
+
+  const area = document.getElementById("interests");
+
+  area.replaceChildren();
+
+  SENTIENT.memory.interests.forEach(interest => {
+
+    const item = document.createElement("div");
+
+    item.className = "knowledge-item";
+
+    item.textContent = interest;
+
+    area.appendChild(item);
+
+  });
+
+}
+
+// INTERNAL REFLECTION
+
+function generateReflection() {
+
+  const thought = SENTIENT.reflect();
+
+  console.log("SENTIENT reflection:", thought);
+
+  updateJournal();
+  updateMood();
+
+}
+
+// RESTORE PREVIOUS CONVERSATION
+
+function restoreConversation() {
+
+  const history =
+    SENTIENT.memory.conversations || [];
+
+  history.slice(-15).forEach(entry => {
+
+    displayMessage(entry.message, "user");
+
+    displayMessage(entry.reply, "bot");
+
+  });
+
+}
+
+// START
+
+restoreConversation();
+
+updateMood();
+
+updateInterests();
+
+updateJournal();
+
+document.getElementById("status").textContent =
+  "● LOCAL BRAIN ACTIVE";
+
+// Generate a simulated reflection while the page
+// remains open. It does not run while the browser
+// is closed.
+
+setInterval(
+  generateReflection,
+  5 * 60 * 1000
+);
+
+</script>
+
+</body>
+</html>
